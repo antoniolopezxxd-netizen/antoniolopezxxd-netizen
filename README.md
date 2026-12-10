@@ -25,14 +25,14 @@ I directed the systems architecture, execution contracts, experimental methodolo
 
 #### Principal experimental outcomes
 
-| Result | Value | Scope and qualification |
-|---|---|---|
-| Confirmatory throughput | **+56.3%** median integral throughput (`1.563x`) | Single pre-specified hypothesis: E1 `main/w8`, `batch=256`, N=7 paired blocks; 6/7 directional, IQR `1.366x–1.688x`. Specific to this workload and device — not a general performance claim. |
-| Statistical test | exact paired sign-permutation **p = 0.03125** | Two-sided, n=7. All other comparisons are reported as exploratory, without confirmatory p-values. |
-| Experimental volume | **3,259,000** measured operations · **228** reported experimental blocks | Plus **54,000** equivalence-control operations, counted separately and never mixed into measured replicas. |
-| Native test suite | **187/187** reported tests passing | Also run under ASan+UBSan. TSan was unusable in the tested environment; no race-freedom claim is made. |
-| Trace precedence | **467,711** real-time precedence relationships evaluated, 0 violations | Empirical trace validation (published aggregate), not formal verification. |
-| Crash recovery | **7/7** reported `SIGKILL` recovery scenarios passed | External process interruption only — not electrical power-loss or reboot durability. |
+| Outcome | Scope and qualification |
+|---|---|
+| **+56.3%** median integral throughput (`1.563x`) | Single pre-specified hypothesis: E1 `main/w8`, `batch=256`, N=7 paired blocks; 6/7 directional, IQR `1.366x–1.688x`. Specific to this workload and device — not a general performance claim. |
+| **p = 0.03125**, exact paired sign-permutation test | Two-sided, n=7. All other comparisons are reported as exploratory, without confirmatory p-values. |
+| **3,259,000** measured operations in **228** reported experimental blocks | Plus **54,000** equivalence-control operations, counted separately and never mixed into measured replicas. |
+| **187/187** reported native tests passing | Also run under ASan+UBSan. TSan was unusable in the tested environment; no race-freedom claim is made. |
+| **467,711** real-time precedence relationships evaluated, 0 violations | Empirical trace validation (published aggregate), not formal verification. |
+| **7/7** reported `SIGKILL` recovery scenarios passed | External process interruption only — not electrical power-loss or reboot durability. |
 
 The same study documents a measured **regression**: in the `durability` profile (`batch=1`) the redesigned pipeline is slower than the baseline, and the report explains the mechanism. VFS write accounting counts SQLite `xWrite`/`xSync` calls, not physical NAND writes. Results come from one device and have not been independently replicated; completion of a final independent adversarial source-code review is not claimed.
 
