@@ -27,7 +27,7 @@ I directed the systems architecture, execution contracts, experimental methodolo
 
 | Outcome | Scope and qualification |
 |---|---|
-| **+56.3%** median integral throughput (`1.563x`) | Single pre-specified hypothesis: E1 `main/w8`, `batch=256`, N=7 paired blocks; 6/7 directional, IQR `1.366x–1.688x`. Specific to this workload and device — not a general performance claim. |
+| **+56.3%** median integral throughput (`1.563x`) | Single confirmatory hypothesis: E1 `main/w8`, `batch=256`, N=7 paired blocks; 6/7 directional, IQR `1.366x–1.688x`. Specific to this workload and device — not a general performance claim. |
 | **p = 0.03125**, exact paired sign-permutation test | Two-sided, n=7. All other comparisons are reported as exploratory, without confirmatory p-values. |
 | **3,259,000** measured operations in **228** reported experimental blocks | Plus **54,000** equivalence-control operations, counted separately and never mixed into measured replicas. |
 | **187/187** reported native tests passing | Also run under ASan+UBSan. TSan was unusable in the tested environment; no race-freedom claim is made. |
@@ -63,7 +63,7 @@ The same study documents a measured **regression**: in the `durability` profile 
 ### Engineering methodology
 
 1. **Define the contract before the code.** State what must hold after success, failure, and interruption, then check it with a verifier that does not share the implementation's assumptions.
-2. **Pre-register the claim.** One confirmatory hypothesis, paired measurements, an exact test; everything else is labelled exploratory.
+2. **Designate one confirmatory claim.** One primary hypothesis, paired measurements, an exact test; everything else is labelled exploratory.
 3. **Report regressions with their mechanism.** A trade-off that is explained is more useful to a team than a headline number.
 4. **Name the boundary of every result.** Process kill is not power loss; VFS calls are not NAND writes; trace validation is not proof.
 5. **Fail closed.** Measurements taken outside admitted conditions are discarded and re-run, not adjusted.
